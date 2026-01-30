@@ -46,12 +46,6 @@ Commandes de base :
 ```bash
 docker-compose up -d
 docker ps
-```
-
-**Preuves attendues** :
-- Capture `docker ps`.
-- Sortie `curl` (8080, 9090, 8081).
-
 ---
 
 ## 4. Modele TOSCA
@@ -68,12 +62,6 @@ Commandes :
 ```bash
 opera deploy service-chain.yaml
 opera undeploy
-```
-
-**Preuves attendues** :
-- Capture de la console de deploiement.
-- `docker ps` apres orchestration.
-
 ---
 
 ## 6. Workflow BPMN
@@ -86,11 +74,6 @@ Le diagramme decrit :
 4. Deploy Web Server
 5. Test Connectivity
 6. End Event
-
-**Preuves** :
-- Capture du diagramme dans Camunda Modeler : `rendu_tp_net8552/screenshots/workflow_bpmn.png`
-
----
 
 ## 7. Verification du flux
 Commandes a executer :
@@ -110,12 +93,6 @@ Logs utiles :
 docker logs vnf-firewall
 docker logs vnf-lb
 docker logs vnf-web
-```
-
-**Preuves attendues** :
-- Captures des reponses `curl` (HTTP 200).
-- Captures des logs confirmant le passage du flux.
-
 ---
 
 ## 8. Resultats et observations
