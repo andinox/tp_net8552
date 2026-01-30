@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  firewall:
+    image: alpine/socat
+    container_name: vnf-firewall
+    ports:
+      - "8080:8080"
+    command: ["TCP-LISTEN:8080,fork,bind=0.0.0.0", "TCP:vnf-lb:80"]
+    networks:
+      - net-chain
+
+  loadbalancer:
+    image: haproxytech/haproxy-alpine
+    container_name: vnf-lb
+    ports:
+      - "9090:80"
+    depends_on:
+      - firewall
+    volumes:
+      - ./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    networks:
+      - net-chain
+
+  webserver:
+    image: nginx
+    container_name: vnf-web
+    ports:
+      - "8081:80"
+    depends_on:
+      - loadbalancer
+    networks:
+      - net-chain
+
+networks:
+  net-chain:
+    driver: bridge

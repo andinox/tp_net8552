@@ -1,0 +1,15 @@
+- name: Déploiement du VNF Firewall
+  hosts: localhost
+  tasks:
+    - name: Creer le reseau Docker si necessaire
+      shell: >
+        docker network inspect net-chain >/dev/null 2>&1
+        || docker network create net-chain
+    - name: Lancer le conteneur Firewall (relai TCP)
+      command: >
+        docker run -d
+        --name vnf-firewall
+        --network net-chain
+        -p 8080:8080
+        alpine/socat
+        TCP-LISTEN:8080,fork,bind=0.0.0.0 TCP:vnf-lb:80
